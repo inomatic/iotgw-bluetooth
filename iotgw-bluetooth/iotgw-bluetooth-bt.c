@@ -150,7 +150,7 @@ static uint32_t connectionCount = 0;
 static uint32_t connectionStat = 0;
 static uint32_t connectionStatTimestamp = 0;
 static uint32_t uiLastDisconnect = 0;
-static bool bLongConnectionRestart = true;
+static bool bLongConnectionRestart = false;
 uint32_t uiBtSetpoint = 0x06;
 
 void exit_with_rebind(const char* cause) {
@@ -836,7 +836,7 @@ static void server_destroy(server_t *server, uint8_t i)
 			deviceCount--;
 			STDLOG(debugFlag_CONNECTION, "Device count after disconnection: %d\n", deviceCount);
 		}
-		if (HAL_GetSeconds() - uiConnectTime > 60 * 60) {
+		if (!bLongConnectionRestart && HAL_GetSeconds() - uiConnectTime > 60 * 60) {
 			STDLOG(debugFlag_CONNECTION, "Device was connected for more than an hour\n");
 			bLongConnectionRestart = true;
 		}
